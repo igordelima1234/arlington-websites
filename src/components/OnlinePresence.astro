@@ -1,0 +1,1196 @@
+---
+/*
+  "What it takes": how local customers find and choose a business online.
+  Left: an accordion of the four steps (search → first look → contact → growth).
+  Right: a phone, in the same drawn style as the hero, playing a short scene
+  for whichever step is open.
+
+  - Autoplay: each step plays its scene, then a progress bar under the open
+    item hands off to the next one. Clicking a step stops autoplay and replays
+    that step's scene. Hovering or focusing the list holds the progress bar.
+  - Off-screen pauses everything; the first scene starts when the section
+    scrolls into view.
+  - Scenes play once and hold their last frame. Base styles are that last
+    frame, so reduced motion (animations off globally) shows a finished still.
+*/
+import Icon from './Icon.astro';
+import Eyebrow from './Eyebrow.astro';
+import { icons, type IconName } from '../icons';
+
+const steps: {
+	stage: string;
+	title: string;
+	icon: IconName;
+	bg: string;
+	fg: string;
+	desc: string;
+	needs: string[];
+}[] = [
+	{
+		stage: 'Search',
+		title: 'Get found on Google',
+		icon: 'search',
+		bg: 'var(--c-lime)',
+		fg: 'var(--c-forest)',
+		desc: 'Most customers start with a search. Your site has to be built so Google understands what you do and where, and shows it for the searches that matter.',
+		needs: [
+			'A page for every service and area you cover',
+			'Fast, clean code with the right titles and headings',
+			'Your Google profile, listings and social all pointing to your site',
+		],
+	},
+	{
+		stage: 'First look',
+		title: 'Make a strong first impression',
+		icon: 'website',
+		bg: 'var(--c-pink)',
+		fg: 'var(--c-plum)',
+		desc: 'Visitors decide in a few seconds whether you look legit. A slow or dated site sends them straight back to the search results.',
+		needs: [
+			'A custom design that looks like your business',
+			'Loads fast and works perfectly on phones',
+			'Real photos, reviews and examples of your work',
+		],
+	},
+	{
+		stage: 'Contact',
+		title: 'Turn visitors into leads',
+		icon: 'phone',
+		bg: 'var(--c-sky)',
+		fg: 'var(--c-navy)',
+		desc: 'Once they’ve decided, they want to reach you their way: a call, a text, a quick form or an online booking. Every extra step loses a few of them.',
+		needs: [
+			'Call, text, form and booking options on every page',
+			'Prices, hours and service area up front',
+			'One clear next step on every page',
+		],
+	},
+	{
+		stage: 'Growth',
+		title: 'Keep it working for you',
+		icon: 'trending-up',
+		bg: 'var(--c-tangerine)',
+		fg: 'var(--c-graphite)',
+		desc: 'A website isn’t one and done. Fresh pages keep you ranking, updates keep it fast and secure, and tracking shows what brings in leads.',
+		needs: [
+			'New pages and content as your business grows',
+			'Hosting, security and updates handled',
+			'Lead tracking for calls, forms and bookings, with a monthly report',
+		],
+	},
+];
+
+const five = [0, 1, 2, 3, 4];
+const d = (s: number) => `--d:${s}s`;
+---
+
+<section class="presence" id="online-presence" aria-labelledby="presence-title">
+	<div class="wrap">
+		<div class="presence-head">
+			<Eyebrow>How customers find you</Eyebrow>
+			<h2 class="t-h1" id="presence-title">What it takes to get customers online.</h2>
+			<p class="t-bl lede">
+				Your website is the center of your online presence. Google, ads, social and reviews
+				all send people there. To turn them into customers, it has to be found, make the
+				right impression, make contacting you easy, and keep working after launch.
+			</p>
+		</div>
+
+		<div class="presence-body">
+			<!-- ---------- Steps ---------- -->
+			<div class="acc">
+				{steps.map((s, i) => (
+					<div class="acc-item" data-open={i === 0 ? 'true' : 'false'}>
+						<h3 class="acc-h">
+							<button
+								class="acc-btn"
+								type="button"
+								id={`presence-btn-${i}`}
+								aria-expanded={i === 0 ? 'true' : 'false'}
+								aria-controls={`presence-panel-${i}`}
+							>
+								<span class="spot" style={`background:${s.bg};color:${s.fg}`}>
+									<Icon name={s.icon} size={24} />
+								</span>
+								<span class="acc-title">
+									<span class="t-label kicker">
+										<span class="num">{String(i + 1).padStart(2, '0')}</span>{s.stage}
+									</span>
+									<span class="t-h3">{s.title}</span>
+								</span>
+								<span class="chev"><Icon name="chevron-down" size={20} /></span>
+							</button>
+						</h3>
+						<div class="acc-panel" id={`presence-panel-${i}`} role="region" aria-labelledby={`presence-btn-${i}`}>
+							<div class="acc-inner">
+								<p class="t-b desc">{s.desc}</p>
+								<p class="t-small need-label">What you need</p>
+								<ul class="needs t-small">
+									{s.needs.map((n) => (
+										<li><Icon name="check" size={16} />{n}</li>
+									))}
+								</ul>
+							</div>
+						</div>
+						<span class="acc-progress" aria-hidden="true"><i></i></span>
+					</div>
+				))}
+			</div>
+
+			<!-- ---------- Animated phone ---------- -->
+			<div class="stage" data-step="0" aria-hidden="true">
+				<div class="stage-inner">
+					<div class="phone">
+						<span class="side bs-action"></span>
+						<span class="side bs-up"></span>
+						<span class="side bs-down"></span>
+						<span class="side bs-power"></span>
+						<div class="screen">
+							<span class="island"></span>
+							<div class="statusbar">
+								<span>9:41</span>
+								<span class="sb-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span>
+							</div>
+							<span class="home"></span>
+
+							<!-- 1. Search: typed query, web results, your site rises to the top -->
+							<div class="scene" data-scene="0">
+								<div class="g-bar a" style={d(0.1)}>
+									<Icon name="search" size={16} />
+									<span class="typed" style={d(0.5)}>plumber arlington tx</span>
+									<span class="caret"></span>
+								</div>
+								<div class="g-tabs a" style={d(1.8)}><b class="on">All</b><b>Maps</b><b>Images</b><b>News</b></div>
+								<ol class="results">
+									<li class="a" style={d(2.1)}>
+										<div class="res you-res flagged">
+											<span class="res-site"><span class="fav"><Icon name="storefront" size="12px" /></span>yourbusiness.com › plumbing</span>
+											<strong class="res-title">Plumber in Arlington, TX | Same-day repairs</strong>
+											<span class="res-desc">Licensed local plumbers for leaks, drains and water heaters. Free quotes.</span>
+											<span class="flag" data-label="A page per service" style={d(4.4)}></span>
+										</div>
+									</li>
+									<li class="a" style={d(2.3)}>
+										<div class="res other-res">
+											<span class="res-site"><span class="fav"></span><span class="ln ln-xs"></span></span>
+											<span class="ln"></span>
+											<span class="ln ln-s"></span>
+										</div>
+									</li>
+									<li class="a" style={d(2.5)}>
+										<div class="res">
+											<span class="res-site"><span class="fav"></span><span class="ln ln-xs"></span></span>
+											<span class="ln"></span>
+											<span class="ln ln-s"></span>
+										</div>
+									</li>
+								</ol>
+							</div>
+
+							<!-- 2. First look: the page loads fast and fills in, section by section -->
+							<div class="scene" data-scene="1">
+								<div class="browser load a" style={d(0.1)}>
+									<Icon name="website" size="14px" />
+									<span class="url">yourbusiness.com</span>
+									<span class="speed a a-pop" style={d(1.2)}><Icon name="bolt" size="12px" />0.8s</span>
+									<span class="load-bar"></span>
+								</div>
+								<div class="site-nav a" style={d(0.5)}>
+									<span class="brand"><Icon name="storefront" size={16} />Your business</span>
+									<span class="burger"><i></i><i></i><i></i></span>
+								</div>
+								<div class="fl-hero flagged">
+									<strong class="h a" style={d(0.65)}>Arlington’s 5-star plumber.</strong>
+									<span class="ln a" style={d(0.8)}></span>
+									<span class="b-solid fl-cta a" style={d(0.9)}><Icon name="arrow-right" size={16} />Get a free quote</span>
+									<span class="flag" data-label="Custom design" style={d(0.6)}></span>
+								</div>
+								<div class="hero-img a" style={d(1.1)}><Icon name="camera" size={20} /></div>
+								<div class="proof flagged">
+									<span class="proof-row a" style={d(1.9)}>
+										<span class="stars">{five.map(() => <svg viewBox="0 0 24 24" set:html={icons.star} />)}</span>
+										4.9 · 120 reviews
+									</span>
+									<span class="work-grid">
+										{[0, 1, 2].map((k) => (
+											<span class="photo a a-pop" style={d(2.1 + k * 0.15)}><Icon name="camera" size={16} /></span>
+										))}
+									</span>
+									<span class="flag" data-label="Reviews & real work" style={d(1.9)}></span>
+								</div>
+							</div>
+
+							<!-- 3. Contact: prices and hours up front, tap Call now, call starts -->
+							<div class="scene" data-scene="2">
+								<div class="browser a" style={d(0.1)}>
+									<Icon name="website" size="14px" />
+									<span class="url">yourbusiness.com</span>
+								</div>
+								<div class="site-nav a" style={d(0.2)}>
+									<span class="brand"><Icon name="storefront" size={16} />Your business</span>
+									<span class="burger"><i></i><i></i><i></i></span>
+								</div>
+								<strong class="h a" style={d(0.35)}>Leak? We’re there today.</strong>
+								<span class="ln a" style={d(0.5)}></span>
+								<span class="ln ln-s a" style={d(0.55)}></span>
+								<div class="chips flagged">
+									<span class="chip a a-pop" style={d(1.0)}><Icon name="tag" size={16} />From $89</span>
+									<span class="chip a a-pop" style={d(1.15)}><Icon name="clock" size={16} />Open now</span>
+									<span class="chip a a-pop" style={d(1.3)}><Icon name="map-pin" size={16} />Arlington + 15 mi</span>
+									<span class="flag" data-label="Prices & hours" style={d(0.9)}></span>
+								</div>
+								<div class="hero-img a" style={d(1.6)}><Icon name="camera" size={20} /></div>
+								<div class="cta-bar a" style={d(2.0)}>
+									<span class="b-solid call-btn"><Icon name="phone" size={16} />Call now<span class="tap"></span></span>
+									<span class="b-line"><Icon name="chat" size={16} />Text</span>
+									<span class="b-line"><Icon name="calendar" size={16} />Book</span>
+								</div>
+								<div class="call">
+									<span class="call-label">Calling…</span>
+									<span class="call-avatar">
+										<i class="ring"></i><i class="ring r2"></i>
+										<Icon name="storefront" size={32} />
+									</span>
+									<strong class="call-name">Your business</strong>
+									<span class="call-sub">mobile · Arlington, TX</span>
+									<span class="call-end"><Icon name="phone" size={24} /></span>
+								</div>
+							</div>
+
+							<!-- 4. Growth: lock screen fills with new pages, updates, a report and a new lead -->
+							<div class="scene" data-scene="3">
+								<div class="lock a" style={d(0.1)}>
+									<span class="lock-day">Tuesday</span>
+									<span class="lock-time">9:41</span>
+								</div>
+								<ul class="notifs">
+									<li class="notif a a-down" style={d(0.7)}>
+										<span class="n-ico"><Icon name="website" size={16} /></span>
+										<span class="n-txt"><b>New page is live</b>Tankless water heaters · Mansfield</span>
+									</li>
+									<li class="notif a a-down" style={d(1.6)}>
+										<span class="n-ico"><Icon name="shield" size={16} /></span>
+										<span class="n-txt"><b>Site updated</b>Security, speed and backups</span>
+									</li>
+									<li class="notif a a-down" style={d(2.5)}>
+										<span class="n-ico"><Icon name="bar-chart" size={16} /></span>
+										<span class="n-txt"><b>Monthly report ready</b>Which pages brought in leads</span>
+									</li>
+									<li class="notif hot a a-down" style={d(3.4)}>
+										<span class="n-ico"><Icon name="document" size={16} /></span>
+										<span class="n-txt"><b>New lead from your site</b>Kitchen leak · Maria G.</span>
+									</li>
+								</ul>
+								<div class="chart a" style={d(4.1)}>
+									<span class="chart-label">Leads from your website</span>
+									<span class="bars">
+										{[34, 46, 42, 60, 72, 94].map((h, k) => (
+											<i class="a a-grow" style={`--h:${h}%;${d(4.3 + k * 0.12)}`}></i>
+										))}
+									</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="toast" data-for="0"><Icon name="search" size={16} /><span><strong>Top result</strong> on Google</span></div>
+					<div class="toast" data-for="1"><Icon name="bolt" size={16} /><span><strong>Loads in 0.8s</strong> on any phone</span></div>
+					<div class="toast" data-for="2"><Icon name="phone" size={16} /><span><strong>New lead</strong> from your site</span></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="presence-cta">
+			<div>
+				<h3 class="t-h3">Missing a few of these?</h3>
+				<p class="t-b">
+					Most businesses are. We'll check your website, Google profile and reviews, then show
+					you which gaps are costing you leads. Free, no pitch.
+				</p>
+			</div>
+			<a class="btn btn-primary" href="/audit"><span>Get a free audit</span><Icon name="arrow-right" /></a>
+		</div>
+	</div>
+</section>
+
+<script>
+	const root = document.querySelector<HTMLElement>('.presence');
+	const stage = root?.querySelector<HTMLElement>('.stage');
+	if (root && stage) {
+		const items = [...root.querySelectorAll<HTMLElement>('.acc-item')];
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let current = 0;
+		let auto = !reduce;
+
+		const show = (i: number, replay = false) => {
+			items.forEach((item, k) => {
+				const open = k === i;
+				item.dataset.open = String(open);
+				item.querySelector('button')?.setAttribute('aria-expanded', String(open));
+				item.classList.remove('run');
+			});
+			// Scenes are display:none unless active, so clearing the step restarts them.
+			if (replay || stage.dataset.step !== String(i)) {
+				stage.dataset.step = '';
+				void stage.offsetWidth;
+				stage.dataset.step = String(i);
+			}
+			current = i;
+			if (auto) {
+				void items[i].offsetWidth;
+				items[i].classList.add('run');
+			}
+		};
+
+		items.forEach((item, k) => {
+			item.querySelector('button')?.addEventListener('click', () => {
+				auto = false;
+				root.classList.add('manual');
+				show(k, true);
+			});
+			item.querySelector('.acc-progress i')?.addEventListener('animationend', () => {
+				if (auto && k === current) show((k + 1) % items.length);
+			});
+		});
+
+		// Hold the progress bar while someone is reading or using the list.
+		const acc = root.querySelector<HTMLElement>('.acc');
+		acc?.addEventListener('mouseenter', () => root.classList.add('hold'));
+		acc?.addEventListener('mouseleave', () => root.classList.remove('hold'));
+		acc?.addEventListener('focusin', () => root.classList.add('hold'));
+		acc?.addEventListener('focusout', () => root.classList.remove('hold'));
+
+		// Pause off-screen; start the first scene fresh when it scrolls into view.
+		root.classList.add('paused');
+		let started = false;
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(([entry]) => {
+				root.classList.toggle('paused', !entry.isIntersecting);
+				if (entry.isIntersecting && !started) {
+					started = true;
+					show(current, true);
+				}
+			}, { threshold: 0.25 }).observe(stage);
+		} else {
+			root.classList.remove('paused');
+			show(0, true);
+		}
+	}
+</script>
+
+<style>
+	.presence {
+		padding-block: var(--s-9);
+		background: var(--bg-surface);
+		border-top: 1px solid var(--border-subtle);
+	}
+	.presence-head {
+		display: grid;
+		gap: var(--s-4);
+		max-width: 46rem;
+		margin-bottom: var(--s-8);
+	}
+	.lede { color: var(--text-secondary); }
+
+	.presence-body {
+		display: grid;
+		gap: var(--s-6);
+	}
+
+	/* ================= Accordion ================= */
+	.acc {
+		display: grid;
+		gap: var(--s-2);
+		align-content: start;
+		order: 2;
+	}
+	.acc-item {
+		position: relative;
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-m);
+		background: transparent;
+		overflow: hidden;
+		transition: background 0.3s ease, border-color 0.3s ease;
+	}
+	.acc-item[data-open='true'] {
+		background: var(--bg-canvas);
+		border-color: var(--border-strong);
+	}
+	.acc-h { margin: 0; font: inherit; }
+	.acc-btn {
+		display: flex;
+		align-items: center;
+		gap: var(--s-4);
+		width: 100%;
+		padding: var(--s-4);
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+	}
+	.acc-btn:focus-visible { outline-offset: -3px; }
+	.spot {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		border-radius: var(--radius-m);
+	}
+	.acc-title { display: grid; gap: 2px; flex: 1; }
+	.kicker {
+		display: flex;
+		gap: var(--s-2);
+		color: var(--action-primary);
+	}
+	.num { color: var(--text-tertiary); }
+	.chev {
+		display: inline-grid;
+		flex: none;
+		color: var(--text-tertiary);
+		transition: transform 0.3s ease;
+	}
+	.acc-item[data-open='true'] .chev { transform: rotate(180deg); color: var(--text-primary); }
+
+	.acc-panel {
+		display: grid;
+		grid-template-rows: 0fr;
+		transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	.acc-item[data-open='true'] .acc-panel { grid-template-rows: 1fr; }
+	.acc-inner {
+		display: grid;
+		gap: var(--s-3);
+		min-height: 0;
+		overflow: hidden;
+		padding: 0 var(--s-4);
+		visibility: hidden;
+		transition: visibility 0s linear 0.35s, padding 0.35s ease;
+	}
+	.acc-item[data-open='true'] .acc-inner {
+		padding-bottom: var(--s-5);
+		visibility: visible;
+		transition-delay: 0s;
+	}
+	.desc { color: var(--text-secondary); }
+	.need-label {
+		margin-top: var(--s-1);
+		padding-top: var(--s-3);
+		border-top: 1px solid var(--border-subtle);
+		color: var(--text-tertiary);
+		font-weight: 600;
+	}
+	.needs {
+		display: grid;
+		gap: var(--s-2);
+		padding: 0;
+		list-style: none;
+	}
+	.needs li {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--s-2);
+		font-weight: 500;
+	}
+	.needs :global(.icon) {
+		flex: none;
+		margin-top: 2px;
+		color: var(--success-fg);
+	}
+
+	/* Autoplay progress, under the open item */
+	.acc-progress {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 3px;
+		pointer-events: none;
+	}
+	.acc-progress i {
+		display: block;
+		height: 100%;
+		background: var(--action-primary);
+		transform: scaleX(0);
+		transform-origin: left;
+	}
+	.acc-item.run .acc-progress i { animation: op-progress 8s linear both; }
+	.presence.manual .acc-progress { display: none; }
+	.presence.hold .acc-progress i,
+	.presence.paused .acc-progress i { animation-play-state: paused; }
+	@keyframes op-progress { to { transform: scaleX(1); } }
+
+	/* ================= Stage ================= */
+	.stage {
+		--ink: var(--text-primary);
+		--faint: color-mix(in srgb, var(--ink) 18%, transparent);
+		--acc-bg: var(--c-lime);
+		--acc-fg: var(--c-forest);
+		position: relative;
+		display: grid;
+		place-items: center;
+		order: 1;
+		padding: var(--s-7) var(--s-5);
+		border-radius: var(--radius-m);
+		background-color: color-mix(in srgb, var(--acc-bg) 40%, var(--bg-canvas));
+		background-image: radial-gradient(color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1.5px);
+		background-size: 18px 18px;
+		color: var(--ink);
+		overflow: hidden;
+		transition: background-color 0.5s ease;
+	}
+	.stage[data-step='1'] { --acc-bg: var(--c-pink); --acc-fg: var(--c-plum); }
+	.stage[data-step='2'] { --acc-bg: var(--c-sky); --acc-fg: var(--c-navy); }
+	.stage[data-step='3'] { --acc-bg: var(--c-tangerine); --acc-fg: var(--c-graphite); }
+	.presence.paused .stage :global(*) { animation-play-state: paused !important; }
+
+	.stage-inner {
+		position: relative;
+		width: 260px;
+	}
+
+	/* Device (same build as the hero phone) */
+	.phone {
+		position: relative;
+		padding: 10px;
+		border-radius: 46px;
+		background: var(--ink);
+		box-shadow:
+			0 50px 60px -40px color-mix(in srgb, var(--ink) 55%, transparent),
+			inset 0 0 0 1.5px color-mix(in srgb, white 16%, transparent);
+	}
+	.side {
+		position: absolute;
+		width: 3px;
+		border-radius: 2px;
+		background: var(--ink);
+	}
+	.bs-action { left: -3px; top: 104px; height: 26px; }
+	.bs-up { left: -3px; top: 150px; height: 50px; }
+	.bs-down { left: -3px; top: 210px; height: 50px; }
+	.bs-power { right: -3px; top: 170px; height: 78px; }
+	.screen {
+		position: relative;
+		height: 530px;
+		padding: 52px 12px 26px;
+		border-radius: 36px;
+		background: var(--bg-surface);
+		overflow: hidden;
+		font-family: var(--font-body);
+	}
+	.island {
+		position: absolute;
+		z-index: 3;
+		top: 11px;
+		left: 50%;
+		width: 84px;
+		height: 25px;
+		margin-left: -42px;
+		border-radius: 999px;
+		background: var(--ink);
+	}
+	.statusbar {
+		position: absolute;
+		z-index: 3;
+		top: 14px;
+		left: 26px;
+		right: 20px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 20px;
+		font-size: 13px;
+		font-weight: 600;
+		transition: color 0.3s ease;
+	}
+	.sb-icons { display: flex; align-items: center; gap: 5px; }
+	.signal { display: flex; align-items: flex-end; gap: 1.5px; height: 10px; }
+	.signal i { width: 3px; border-radius: 1px; background: currentColor; }
+	.signal i:nth-child(1) { height: 4px; }
+	.signal i:nth-child(2) { height: 6px; }
+	.signal i:nth-child(3) { height: 8px; }
+	.signal i:nth-child(4) { height: 10px; }
+	.battery {
+		position: relative;
+		width: 22px;
+		height: 11px;
+		border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent);
+		border-radius: 3.5px;
+	}
+	.battery::before {
+		content: '';
+		position: absolute;
+		inset: 1.5px 5px 1.5px 1.5px;
+		border-radius: 1.5px;
+		background: currentColor;
+	}
+	.home {
+		position: absolute;
+		z-index: 3;
+		bottom: 8px;
+		left: 50%;
+		width: 100px;
+		height: 4px;
+		margin-left: -50px;
+		border-radius: 2px;
+		background: var(--ink);
+	}
+
+	/* ---------- Scenes ---------- */
+	.scene { display: none; }
+	.stage[data-step='0'] [data-scene='0'],
+	.stage[data-step='1'] [data-scene='1'],
+	.stage[data-step='2'] [data-scene='2'],
+	.stage[data-step='3'] [data-scene='3'] {
+		display: grid;
+		gap: 8px;
+		align-content: start;
+	}
+
+	/* Play-once entrances. Base style is the end state. */
+	.a {
+		animation-name: op-up;
+		animation-duration: 0.55s;
+		animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+		animation-delay: var(--d, 0s);
+		animation-fill-mode: both;
+	}
+	.a-pop { animation-name: op-pop; }
+	.a-left { animation-name: op-left; }
+	.a-right { animation-name: op-right; }
+	.a-down { animation-name: op-down; }
+	.a-grow { animation-name: op-grow; transform-origin: bottom; }
+	@keyframes op-up { from { opacity: 0; transform: translateY(8px); } }
+	@keyframes op-down { from { opacity: 0; transform: translateY(-14px) scale(0.96); } }
+	@keyframes op-pop { from { opacity: 0; transform: scale(0.4); } 70% { transform: scale(1.08); } }
+	@keyframes op-left { from { opacity: 0; transform: translateX(-16px); } }
+	@keyframes op-right { from { opacity: 0; transform: translateX(16px); } }
+	@keyframes op-grow { from { transform: scaleY(0); } }
+
+	/* Builder outline + label (from the hero): flashes around a block, then fades */
+	.flagged { position: relative; }
+	.flag {
+		position: absolute;
+		inset: -5px;
+		border: 1.5px dashed var(--ink);
+		border-radius: 12px;
+		pointer-events: none;
+		opacity: 0;
+		animation: op-flash 1.6s ease var(--d, 0s) both;
+	}
+	.flag::after {
+		content: attr(data-label);
+		position: absolute;
+		top: -1px;
+		right: 8px;
+		padding: 2px 6px;
+		border-radius: 0 0 6px 6px;
+		background: var(--ink);
+		color: var(--bg-surface);
+		font-family: var(--font-mono);
+		font-size: 8px;
+		letter-spacing: 0.08em;
+		line-height: 1.2;
+		text-transform: uppercase;
+	}
+	@keyframes op-flash {
+		0% { opacity: 0; transform: scale(0.96); }
+		15%, 75% { opacity: 1; transform: none; }
+		100% { opacity: 0; transform: none; }
+	}
+
+	/* Shared bits */
+	.ln {
+		display: block;
+		width: 92%;
+		height: 6px;
+		border-radius: 3px;
+		background: var(--faint);
+	}
+	.ln-s { width: 62%; }
+	.b-solid,
+	.b-line {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		height: 30px;
+		padding: 0 10px;
+		border-radius: 999px;
+		font-size: 11px;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+	.b-solid { background: var(--ink); color: var(--bg-surface); }
+	.b-line { border: 1.5px solid var(--ink); }
+	.b-solid :global(.icon), .b-line :global(.icon) { width: 13px; height: 13px; }
+
+	/* ---- 1. Search ---- */
+	.g-bar {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 38px;
+		padding: 0 12px;
+		border: 1.5px solid var(--ink);
+		border-radius: 999px;
+	}
+	.g-bar :global(.icon) { flex: none; }
+	.typed {
+		display: inline-block;
+		width: 20ch;
+		overflow: hidden;
+		font-family: var(--font-mono);
+		font-size: 12px;
+		white-space: nowrap;
+		animation: op-type 1.3s steps(20, end) var(--d) both;
+	}
+	@keyframes op-type { from { width: 0; } }
+	.caret {
+		flex: none;
+		width: 1.5px;
+		height: 15px;
+		margin-left: -6px;
+		background: var(--ink);
+		animation: op-blink 1s steps(1) infinite;
+	}
+	@keyframes op-blink { 50% { opacity: 0; } }
+	.g-tabs {
+		display: flex;
+		gap: 14px;
+		padding: 2px 6px 8px;
+		border-bottom: 1.5px solid var(--faint);
+		font-size: 11px;
+	}
+	.g-tabs b { font-weight: 600; opacity: 0.5; }
+	.g-tabs .on {
+		opacity: 1;
+		text-decoration: underline 2px;
+		text-underline-offset: 9px;
+	}
+
+	.results {
+		display: grid;
+		gap: 8px;
+		padding: 0;
+		margin: 4px 0 0;
+		list-style: none;
+	}
+	.res {
+		display: grid;
+		align-content: start;
+		gap: 5px;
+		height: 100px;
+		padding: 10px;
+		border: 1.5px solid var(--ink);
+		border-radius: 10px;
+	}
+	.res-site {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 10px;
+		font-weight: 600;
+	}
+	.fav {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		background: var(--faint);
+	}
+	.res-title { font-family: var(--font-display); font-size: 13px; line-height: 1.15; }
+	.res-desc { font-size: 10px; line-height: 1.35; opacity: 0.8; }
+	.res .ln { margin-top: 4px; }
+	.res-site .ln { margin: 0; }
+	.ln-xs { width: 46%; }
+	/* Your site starts in 2nd place, then rises to 1st and lights up */
+	.you-res {
+		border-color: var(--acc-fg);
+		background: var(--acc-bg);
+		color: var(--acc-fg);
+		animation: op-rise 0.7s cubic-bezier(0.5, 0, 0.2, 1) 3.6s both;
+	}
+	.you-res .fav { background: var(--acc-fg); color: var(--acc-bg); }
+	.other-res { animation: op-sink 0.7s cubic-bezier(0.5, 0, 0.2, 1) 3.6s both; }
+	@keyframes op-rise {
+		from { transform: translateY(108px); background: var(--bg-surface); border-color: var(--ink); color: var(--ink); }
+	}
+	@keyframes op-sink { from { transform: translateY(-108px); } }
+
+	/* ---- 2. First look ---- */
+	.load { position: relative; overflow: hidden; }
+	.load-bar {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 100%;
+		height: 3px;
+		background: var(--ink);
+		transform-origin: left;
+		opacity: 0;
+		animation: op-load 0.9s ease-in-out 0.2s both;
+	}
+	@keyframes op-load {
+		0% { opacity: 1; transform: scaleX(0); }
+		85% { opacity: 1; transform: scaleX(1); }
+		100% { opacity: 0; transform: scaleX(1); }
+	}
+	.speed {
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+		height: 20px;
+		margin-left: auto;
+		padding: 0 7px;
+		border-radius: 999px;
+		background: var(--acc-bg);
+		color: var(--acc-fg);
+		font-family: var(--font-mono);
+		font-size: 10px;
+		font-weight: 600;
+	}
+	.fl-hero {
+		display: grid;
+		gap: 8px;
+		justify-items: start;
+		padding: 2px 0 4px;
+	}
+	.fl-cta { margin-top: 2px; }
+	.proof { display: grid; gap: 8px; margin-top: 4px; }
+	.proof-row {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 11px;
+		font-weight: 600;
+	}
+	.stars { display: flex; gap: 2px; }
+	.stars svg { width: 12px; height: 12px; fill: var(--ink); stroke: var(--ink); }
+	.work-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 6px;
+	}
+	.photo {
+		display: grid;
+		place-items: center;
+		height: 60px;
+		border: 1.5px solid var(--ink);
+		border-radius: 10px;
+		background: repeating-linear-gradient(135deg, transparent 0 8px, var(--faint) 8px 9px);
+	}
+	.photo :global(.icon) {
+		padding: 4px;
+		box-sizing: content-box;
+		border-radius: 6px;
+		background: var(--bg-surface);
+	}
+
+	/* ---- 3. Contact ---- */
+	.browser {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 32px;
+		padding: 0 12px;
+		border: 1.5px solid var(--ink);
+		border-radius: 999px;
+	}
+	.url { font-family: var(--font-mono); font-size: 11px; }
+	.site-nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 4px 2px;
+	}
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-family: var(--font-display);
+		font-size: 13px;
+		font-weight: 700;
+	}
+	.burger { display: grid; gap: 3px; }
+	.burger i { width: 14px; height: 2px; border-radius: 1px; background: var(--ink); }
+	.h {
+		font-family: var(--font-display);
+		font-size: 24px;
+		font-weight: 800;
+		line-height: 1.02;
+		letter-spacing: -0.02em;
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 5px;
+		margin: 6px 0 2px;
+	}
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		height: 24px;
+		padding: 0 8px;
+		border-radius: 999px;
+		background: var(--acc-bg);
+		color: var(--acc-fg);
+		font-size: 10.5px;
+		font-weight: 700;
+		white-space: nowrap;
+	}
+	.chip :global(.icon) { width: 12px; height: 12px; }
+	.hero-img {
+		display: grid;
+		place-items: center;
+		height: 104px;
+		border: 1.5px solid var(--ink);
+		border-radius: 12px;
+		background: repeating-linear-gradient(135deg, transparent 0 9px, var(--faint) 9px 10px);
+	}
+	.hero-img :global(.icon) {
+		padding: 6px;
+		box-sizing: content-box;
+		border-radius: 8px;
+		background: var(--bg-surface);
+	}
+	.cta-bar {
+		display: grid;
+		grid-template-columns: 1.3fr 1fr 1fr;
+		gap: 5px;
+		margin-top: 4px;
+		padding: 6px;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--ink) 6%, var(--bg-surface));
+	}
+	/* Finger tap on "Call now" */
+	.tap {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 44px;
+		height: 44px;
+		margin: -22px 0 0 -22px;
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--acc-bg) 80%, transparent);
+		border: 2px solid var(--acc-fg);
+		opacity: 0;
+		animation: op-tap 0.9s ease-out 2.9s both;
+	}
+	@keyframes op-tap {
+		0% { opacity: 0; transform: scale(1.4); }
+		30% { opacity: 1; transform: scale(0.7); }
+		100% { opacity: 0; transform: scale(1.8); }
+	}
+	/* Call screen slides up over the whole phone */
+	.call {
+		position: absolute;
+		z-index: 2;
+		inset: 0;
+		display: grid;
+		justify-items: center;
+		align-content: start;
+		gap: 6px;
+		padding: 92px 16px 0;
+		background: var(--ink);
+		color: var(--bg-surface);
+		transform: translateY(102%);
+		animation: op-call 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 3.5s both;
+	}
+	@keyframes op-call {
+		from { transform: translateY(102%); }
+		to { transform: none; }
+	}
+	.stage[data-step='2'] .statusbar { animation: op-statusbar 0.6s ease 3.5s both; }
+	@keyframes op-statusbar { to { color: var(--bg-surface); } }
+	.call-label { font-size: 12px; opacity: 0.7; }
+	.call-avatar {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 88px;
+		height: 88px;
+		margin: 18px 0 10px;
+		border-radius: 50%;
+		background: var(--acc-bg);
+		color: var(--acc-fg);
+	}
+	.ring {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		border: 2px solid var(--acc-bg);
+		animation: op-ring 1.8s ease-out infinite;
+	}
+	.ring.r2 { animation-delay: 0.9s; }
+	@keyframes op-ring {
+		from { opacity: 0.8; transform: scale(1); }
+		to { opacity: 0; transform: scale(1.7); }
+	}
+	.call-name { font-family: var(--font-display); font-size: 22px; letter-spacing: -0.01em; }
+	.call-sub { font-size: 11px; opacity: 0.7; }
+	.call-end {
+		display: grid;
+		place-items: center;
+		width: 56px;
+		height: 56px;
+		margin-top: 150px;
+		border-radius: 50%;
+		background: var(--danger-fg);
+		color: var(--white);
+	}
+	.call-end :global(.icon) { transform: rotate(135deg); }
+
+	/* ---- 4. Growth ---- */
+	.lock {
+		display: grid;
+		justify-items: center;
+		padding: 6px 0 10px;
+	}
+	.lock-day { font-size: 12px; font-weight: 600; opacity: 0.7; }
+	.lock-time {
+		font-family: var(--font-display);
+		font-size: 56px;
+		font-weight: 800;
+		line-height: 1;
+		letter-spacing: -0.03em;
+	}
+	.notifs {
+		display: grid;
+		gap: 6px;
+		padding: 0;
+		margin: 0;
+		list-style: none;
+	}
+	.notif {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		padding: 9px 10px;
+		border: 1.5px solid var(--ink);
+		border-radius: 14px;
+		background: var(--bg-surface);
+	}
+	.notif.hot {
+		border-color: var(--acc-fg);
+		background: var(--acc-bg);
+		color: var(--acc-fg);
+	}
+	.n-ico {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 8px;
+		background: var(--ink);
+		color: var(--bg-surface);
+	}
+	.notif.hot .n-ico { background: var(--acc-fg); color: var(--acc-bg); }
+	.n-ico :global(.icon) { width: 14px; height: 14px; }
+	.n-txt { display: grid; font-size: 10px; line-height: 1.3; min-width: 0; }
+	.n-txt b { font-size: 11.5px; }
+	.chart {
+		display: grid;
+		gap: 6px;
+		margin-top: 4px;
+		padding: 10px;
+		border: 1.5px solid var(--ink);
+		border-radius: 12px;
+	}
+	.chart-label {
+		font-family: var(--font-mono);
+		font-size: 9px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+	.bars {
+		display: flex;
+		align-items: flex-end;
+		gap: 6px;
+		height: 56px;
+	}
+	.bars i {
+		flex: 1;
+		height: var(--h);
+		border-radius: 3px 3px 0 0;
+		background: var(--faint);
+	}
+	.bars i:last-child { background: var(--acc-fg); }
+
+	/* ---------- Toasts (outside the phone, one per scene) ---------- */
+	.toast {
+		position: absolute;
+		right: -16px;
+		bottom: 76px;
+		z-index: 4;
+		display: none;
+		align-items: center;
+		gap: 8px;
+		padding: 10px 16px;
+		border-radius: var(--radius-m);
+		background: var(--ink);
+		color: var(--bg-surface);
+		font-size: 14px;
+		white-space: nowrap;
+		box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--ink) 50%, transparent);
+		animation: op-left 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	}
+	.stage[data-step='0'] .toast[data-for='0'] { display: inline-flex; animation-delay: 4.6s; }
+	.stage[data-step='1'] .toast[data-for='1'] { display: inline-flex; animation-delay: 3.2s; bottom: 32px; }
+	.stage[data-step='2'] .toast[data-for='2'] { display: inline-flex; animation-delay: 4.3s; bottom: 170px; }
+
+	/* ================= CTA ================= */
+	.presence-cta {
+		display: grid;
+		gap: var(--s-5);
+		align-items: center;
+		margin-top: var(--s-7);
+		padding: var(--s-6) var(--s-5);
+		background: var(--bg-inverse);
+		color: var(--text-inverse);
+		border-radius: var(--radius-m);
+	}
+	.presence-cta > div { display: grid; gap: var(--s-2); }
+	.presence-cta p {
+		max-width: 42rem;
+		color: color-mix(in srgb, var(--text-inverse) 78%, transparent);
+	}
+	.presence-cta .btn { justify-self: start; }
+
+	@media (min-width: 768px) {
+		.acc-btn { padding: var(--s-5); gap: var(--s-5); }
+		.acc-inner { padding-inline: calc(var(--s-5) + 48px + var(--s-5)) var(--s-5); }
+		.presence-cta {
+			grid-template-columns: 1fr auto;
+			gap: var(--s-7);
+			padding: var(--s-6) var(--s-7);
+		}
+	}
+	@media (min-width: 1024px) {
+		.presence { padding-block: var(--s-10); }
+		.presence-body {
+			grid-template-columns: 1fr 1fr;
+			gap: var(--s-7);
+			align-items: start;
+		}
+		.acc { order: 0; }
+		.stage {
+			order: 0;
+			position: sticky;
+			top: 104px;
+			min-height: 680px;
+		}
+		.toast { right: -48px; }
+	}
+	@media (max-width: 400px) {
+		.stage-inner { transform: scale(0.9); margin-block: -28px; }
+		.toast { right: -4px; }
+	}
+</style>

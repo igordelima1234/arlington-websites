@@ -27,7 +27,7 @@ export const START_OPTIONS = [
 	},
 	{
 		label: 'I already have a website',
-		note: 'Get more calls from the site you have.',
+		note: 'Get more leads from the site you have.',
 		icon: 'trending-up',
 		href: '/existing-website',
 	},
