@@ -2,9 +2,20 @@ import { glob } from "astro/loaders";
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 
+// Load Markdown and MDX files in the `src/content/blog/` directory.
+const blogGlob = glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" });
+
 const blog = defineCollection({
-	// Load Markdown and MDX files in the `src/content/blog/` directory.
-	loader: glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
+	// Clear the store before loading. When the folder has no posts, Astro's glob
+	// loader returns early without pruning, so a cached store (e.g. Cloudflare's
+	// build cache) keeps deleted posts and the build tries to render them.
+	loader: {
+		name: "blog-loader",
+		load: async (context) => {
+			context.store.clear();
+			return blogGlob.load(context);
+		},
+	},
 	// Type-check frontmatter using a schema
 	schema: z.object({
 		title: z.string(),
