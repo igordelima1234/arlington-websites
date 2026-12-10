@@ -1,0 +1,183 @@
+---
+/*
+  Local focus: why we work with businesses in Arlington and DFW.
+  Two columns on desktop: the story and a call to action on the left (sticky),
+  three reasons and the list of areas we serve on the right.
+  White surface with the shared background grid lines (.grid-lines / .gl-row).
+*/
+import Icon from './Icon.astro';
+import Eyebrow from './Eyebrow.astro';
+import type { IconName } from '../icons';
+
+const reasons: { icon: IconName; title: string; desc: string }[] = [
+	{
+		icon: 'storefront',
+		title: 'Small businesses make DFW what it is',
+		desc: 'The shops, trades, restaurants and clinics around Arlington are the backbone of every neighborhood. Most can’t afford a big agency, and they shouldn’t have to settle for a template.',
+	},
+	{
+		icon: 'map-pin',
+		title: 'Local search is won locally',
+		desc: 'Showing up when someone nearby searches for what you do takes knowing the area: the neighborhoods, the nearby cities your customers come from and the competition you’re up against.',
+	},
+	{
+		icon: 'users',
+		title: 'Our reputation lives here too',
+		desc: 'We run into our clients at the grocery store. Every site we launch has our name on it in our own community, so it has to work.',
+	},
+];
+
+const areas = [
+	'Arlington',
+	'Grand Prairie',
+	'Mansfield',
+	'Fort Worth',
+	'Dallas',
+	'Irving',
+	'Euless',
+	'Bedford',
+	'Hurst',
+	'Grapevine',
+	'Cedar Hill',
+	'Kennedale',
+];
+---
+
+<section class="local grid-lines" id="local" aria-labelledby="local-title">
+	<div class="wrap local-body gl-row">
+		<div class="local-story">
+			<Eyebrow>Why Arlington</Eyebrow>
+			<h2 class="t-h1" id="local-title">Local businesses deserve a local team.</h2>
+			<p class="t-bl lede">
+				We live and work in Arlington. The businesses we build for are the ones we visit
+				ourselves, so we care whether your website actually brings in customers.
+			</p>
+			<p class="t-bl lede">
+				Big agencies treat a small business as a small account. For us, businesses across
+				Arlington and DFW are the whole point, and when they grow, our own neighborhood grows
+				with them.
+			</p>
+			<a class="btn btn-primary" href="/book-a-call"><span>Book a call</span><Icon name="arrow-right" /></a>
+		</div>
+
+		<div class="local-side">
+			<ul class="reasons" role="list">
+				{reasons.map((r) => (
+					<li class="reason">
+						<span class="spot"><Icon name={r.icon} size={24} /></span>
+						<div class="reason-text">
+							<h3 class="t-h3">{r.title}</h3>
+							<p class="t-b desc">{r.desc}</p>
+						</div>
+					</li>
+				))}
+			</ul>
+
+			<div class="areas">
+				<p class="t-label areas-label">Serving Arlington and all of DFW</p>
+				<ul class="area-list" role="list">
+					{areas.map((a) => (
+						<li class="area t-small"><Icon name="map-pin" size={16} />{a}</li>
+					))}
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* Follows ValueProps on the same white surface: no top padding, so the
+	   gap between the two is just ValueProps' bottom padding. */
+	.local {
+		padding-block: 0 var(--s-9);
+		background: var(--bg-surface);
+	}
+	.local-body {
+		display: grid;
+		gap: var(--s-8);
+	}
+
+	/* ---------- Left: story ---------- */
+	.local-story {
+		display: grid;
+		gap: var(--s-4);
+		align-content: start;
+		max-width: 40rem;
+	}
+	.local-story h2 { margin: 0; }
+	.lede { margin: 0; color: var(--text-secondary); }
+	.local-story .btn { justify-self: start; margin-top: var(--s-3); }
+
+	/* ---------- Right: reasons + areas ---------- */
+	.local-side {
+		display: grid;
+		gap: var(--s-6);
+	}
+	.reasons {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-m);
+		background: var(--bg-canvas);
+	}
+	.reason {
+		display: flex;
+		gap: var(--s-4);
+		padding: var(--s-5);
+	}
+	.reason + .reason { border-top: 1px solid var(--border-subtle); }
+	.reason-text { display: grid; gap: var(--s-2); }
+	.reason h3 { margin: 0; }
+	.desc { margin: 0; color: var(--text-secondary); }
+	.spot {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-m);
+		background: var(--c-white);
+		color: var(--c-blue);
+	}
+
+	.areas { display: grid; gap: var(--s-3); }
+	.areas-label { margin: 0; color: var(--text-tertiary); }
+	.area-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.area {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--s-1);
+		padding: var(--s-1) var(--s-3);
+		border: 1px solid var(--border-subtle);
+		border-radius: 999px;
+		background: var(--c-white);
+		color: var(--text-primary);
+	}
+	.area :global(.icon) { color: var(--c-blue); }
+
+	@media (min-width: 768px) {
+		.reason { padding: var(--s-6); gap: var(--s-5); }
+	}
+	@media (min-width: 1024px) {
+		.local { padding-bottom: var(--s-10); }
+		.local-body {
+			grid-template-columns: 1fr 1fr;
+			gap: var(--s-8);
+			align-items: start;
+		}
+		.local-story {
+			position: sticky;
+			top: 104px;
+		}
+	}
+</style>

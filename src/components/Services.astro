@@ -50,9 +50,9 @@ const services: {
 ];
 ---
 
-<section class="services" id="services" aria-labelledby="services-title">
+<section class="services grid-lines" id="services" aria-labelledby="services-title">
 	<div class="wrap">
-		<div class="services-head">
+		<div class="services-head gl-row">
 			<p class="t-label eyebrow">What we do</p>
 			<h2 class="t-h1" id="services-title">Everything it takes to get found locally.</h2>
 			<p class="t-bl lede">
@@ -61,7 +61,7 @@ const services: {
 			</p>
 		</div>
 
-		<ol class="service-grid">
+		<ol class="service-grid gl-row">
 			{services.map((s, i) => (
 				<li class="service">
 					<div class="service-top">
@@ -81,7 +81,7 @@ const services: {
 			))}
 		</ol>
 
-		<div class="services-cta">
+		<div class="services-cta gl-row">
 			<div>
 				<h3 class="t-h3">Not sure where to start?</h3>
 				<p class="t-b">We'll look at your site, Google profile and search rankings and tell you what to fix first. Free, no pitch.</p>
@@ -159,7 +159,7 @@ const services: {
 		display: grid;
 		gap: var(--s-5);
 		align-items: center;
-		margin-top: var(--s-7);
+		margin-top: var(--s-8);
 		padding: var(--s-6) var(--s-5);
 		background: var(--bg-inverse);
 		color: var(--text-inverse);

@@ -1,0 +1,113 @@
+---
+/*
+  Value props: why work with us, as a 3-column grid of six cards.
+  Sits right after OnlinePresence on the same white surface, so it has no top
+  border and reads as a continuation of that section.
+*/
+import Icon from './Icon.astro';
+import Eyebrow from './Eyebrow.astro';
+import type { IconName } from '../icons';
+
+const props: { icon: IconName; title: string; desc: string }[] = [
+	{
+		icon: 'map-pin',
+		title: 'A local team',
+		desc: 'We’re based in Arlington. You can meet us in person, and we already know the area your customers search from.',
+	},
+	{
+		icon: 'pen',
+		title: 'Custom design, no templates',
+		desc: 'Every site is designed around your business, your services and your customers, so it doesn’t look like everyone else’s.',
+	},
+	{
+		icon: 'mobile',
+		title: 'Built for phones first',
+		desc: 'Most local searches happen on a phone. Your site is designed for small screens first, so calling or messaging takes one tap.',
+	},
+	{
+		icon: 'bolt',
+		title: 'Fast and found on Google',
+		desc: 'Clean, lightweight code and the right local SEO setup from day one, so your site loads quickly and shows up in search.',
+	},
+	{
+		icon: 'shield',
+		title: 'You own everything',
+		desc: 'Your domain, your content and your site are yours. No lock-in, and no surprises if you ever want to move on.',
+	},
+	{
+		icon: 'chat',
+		title: 'Real support after launch',
+		desc: 'Need a change or have a question? You talk to the same people who built your site, not a ticket queue.',
+	},
+];
+---
+
+<section class="values grid-lines" id="why-us" aria-labelledby="values-title">
+	<div class="wrap">
+		<div class="values-head gl-row">
+			<Eyebrow>Why work with us</Eyebrow>
+			<h2 class="t-h1" id="values-title">Everything a small business website should be.</h2>
+		</div>
+
+		<ul class="values-grid gl-row" role="list">
+			{props.map((p) => (
+				<li class="value">
+					<span class="spot">
+						<Icon name={p.icon} size={24} />
+					</span>
+					<h3 class="t-h3">{p.title}</h3>
+					<p class="t-b desc">{p.desc}</p>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.values {
+		padding-block: 0 var(--s-9);
+		background: var(--bg-surface);
+	}
+	.values-head {
+		display: grid;
+		gap: var(--s-4);
+		max-width: 46rem;
+		margin-bottom: var(--s-8);
+	}
+	.values-grid {
+		display: grid;
+		gap: var(--s-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.value {
+		display: grid;
+		align-content: start;
+		gap: var(--s-3);
+		padding: var(--s-6);
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radius-m);
+		background: var(--bg-canvas);
+	}
+	.value h3 { margin: var(--s-2) 0 0; }
+	.desc { margin: 0; color: var(--text-secondary); }
+	.spot {
+		display: inline-grid;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		border-radius: var(--radius-m);
+		border: 1px solid var(--border-subtle);
+		background: var(--c-white);
+		color: var(--c-blue);
+	}
+
+	@media (min-width: 768px) {
+		.values-grid { grid-template-columns: repeat(2, 1fr); gap: var(--s-5); }
+	}
+	@media (min-width: 1024px) {
+		.values { padding-bottom: var(--s-10); }
+		.values-grid { grid-template-columns: repeat(3, 1fr); }
+	}
+</style>

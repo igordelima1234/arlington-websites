@@ -84,9 +84,9 @@ const five = [0, 1, 2, 3, 4];
 const d = (s: number) => `--d:${s}s`;
 ---
 
-<section class="presence" id="online-presence" aria-labelledby="presence-title">
+<section class="presence grid-lines" id="online-presence" aria-labelledby="presence-title">
 	<div class="wrap">
-		<div class="presence-head">
+		<div class="presence-head gl-row">
 			<Eyebrow>How customers find you</Eyebrow>
 			<h2 class="t-h1" id="presence-title">What it takes to get customers online.</h2>
 			<p class="t-bl lede">
@@ -96,7 +96,7 @@ const d = (s: number) => `--d:${s}s`;
 			</p>
 		</div>
 
-		<div class="presence-body">
+		<div class="presence-body gl-row">
 			<!-- ---------- Steps ---------- -->
 			<div class="acc">
 				{steps.map((s, i) => (
@@ -300,7 +300,7 @@ const d = (s: number) => `--d:${s}s`;
 			</div>
 		</div>
 
-		<div class="presence-cta">
+		<div class="presence-cta gl-row">
 			<div>
 				<h3 class="t-h3">Missing a few of these?</h3>
 				<p class="t-b">
@@ -384,6 +384,7 @@ const d = (s: number) => `--d:${s}s`;
 		background: var(--bg-surface);
 		border-top: 1px solid var(--border-subtle);
 	}
+
 	.presence-head {
 		display: grid;
 		gap: var(--s-4);
@@ -1167,6 +1168,7 @@ const d = (s: number) => `--d:${s}s`;
 	@media (min-width: 768px) {
 		.acc-btn { padding: var(--s-5); gap: var(--s-5); }
 		.acc-inner { padding-inline: calc(var(--s-5) + 48px + var(--s-5)) var(--s-5); }
+		.presence-cta { margin-top: var(--s-8); }
 		.presence-cta {
 			grid-template-columns: 1fr auto;
 			gap: var(--s-7);

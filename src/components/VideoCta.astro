@@ -1,0 +1,119 @@
+---
+/*
+  Full-width call to action over a photo of downtown Arlington (City Center).
+
+  The background is a still photo for now. To switch to video later, replace the
+  <img> with a muted, looping, playsinline <video> using the same .vcta-media
+  class, and keep the photo as its poster.
+
+  Photo: "Arlington April 2019 13 (City Center)" by Michael Barera, CC BY-SA 4.0,
+  via Wikimedia Commons. The license requires the visible credit in the corner.
+*/
+import Icon from './Icon.astro';
+import Eyebrow from './Eyebrow.astro';
+
+const photo = {
+	src: '/images/downtown-arlington-city-center.jpg',
+	width: 2000,
+	height: 1333,
+	source: 'https://commons.wikimedia.org/wiki/File:Arlington_April_2019_13_(City_Center).jpg',
+	author: 'Michael Barera',
+	license: 'CC BY-SA 4.0',
+	licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+};
+---
+
+<section class="vcta" id="get-started" aria-labelledby="vcta-title">
+	<img
+		class="vcta-media"
+		src={photo.src}
+		width={photo.width}
+		height={photo.height}
+		alt=""
+		loading="lazy"
+		decoding="async"
+	/>
+	<div class="vcta-shade" aria-hidden="true"></div>
+
+	<div class="wrap vcta-inner">
+		<Eyebrow>Arlington, TX</Eyebrow>
+		<h2 class="t-dl" id="vcta-title">Let’s get your business found in Arlington.</h2>
+		<p class="t-bl vcta-sub">
+			We’ll look at your website, Google profile and reviews, then show you exactly what’s
+			costing you leads. Free, no pitch.
+		</p>
+		<a class="btn btn-primary" href="/audit"><span>Get a free audit</span><Icon name="arrow-right" /></a>
+	</div>
+
+	<p class="vcta-credit">
+		Downtown Arlington City Center. Photo: <a href={photo.source} rel="noopener">{photo.author}</a>,
+		<a href={photo.licenseUrl} rel="license noopener">{photo.license}</a>
+	</p>
+</section>
+
+<style>
+	.vcta {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		display: grid;
+		align-items: center;
+		min-height: clamp(480px, 80vh, 760px);
+		padding-block: var(--s-9);
+		/* Shows until the photo loads */
+		background: var(--c-graphite);
+		color: var(--text-inverse);
+	}
+	.vcta-media {
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 60% 50%;
+	}
+	.vcta-shade {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background:
+			linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.3) 60%),
+			linear-gradient(to right, rgb(0 0 0 / 0.65), rgb(0 0 0 / 0.1) 75%);
+	}
+	.vcta-inner {
+		display: grid;
+		gap: var(--s-5);
+		justify-items: start;
+		width: 100%;
+	}
+	.vcta-inner h2 {
+		margin: 0;
+		max-width: 16ch;
+		color: var(--c-white);
+	}
+	.vcta-sub {
+		margin: 0;
+		max-width: 36rem;
+		color: rgb(255 255 255 / 0.85);
+	}
+	.vcta-inner .btn { margin-top: var(--s-3); }
+
+	.vcta-credit {
+		position: absolute;
+		right: var(--s-4);
+		bottom: var(--s-3);
+		margin: 0;
+		font-size: 11px;
+		color: rgb(255 255 255 / 0.6);
+	}
+	.vcta-credit a { color: inherit; }
+	.vcta-credit a:hover { color: var(--c-white); }
+
+	@media (min-width: 768px) {
+		.vcta-credit { right: var(--s-7); }
+	}
+	@media (min-width: 1024px) {
+		.vcta { padding-block: var(--s-10); }
+	}
+</style>
